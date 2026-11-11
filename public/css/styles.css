@@ -1,0 +1,188 @@
+/* =====================================================================
+   La Previa - estilos personalizados
+   Bootstrap hace casi todo; acá solo van la paleta de la marca y
+   los detalles de estética (bordes redondeados, sombras, degradados).
+   ===================================================================== */
+
+:root {
+  --marron: #4e342e;
+  --marron-claro: #3d2723;
+  --dorado: #fbc02d;
+  --dorado-oscuro: #ffc107;
+  --oliva: #6b7a2a;
+  --oliva-suave: #eef1dc;
+  --crema: #fff8e7;
+}
+
+/* Evitar desbordes horizontales en mobile */
+html, body {
+  max-width: 100%;
+  overflow-x: hidden;
+}
+
+body {
+  font-family: "Poppins", sans-serif;
+  background-color: var(--crema);
+  color: var(--marron);
+}
+
+/* ---------- Colores de marca ---------- */
+.bg-marron      { background-color: var(--marron) !important; }
+.text-marca     { color: var(--dorado) !important; }
+.text-oliva     { color: var(--oliva) !important; }
+.bg-oliva       { background-color: var(--oliva) !important; }
+.bg-oliva-suave { background-color: var(--oliva-suave) !important; }
+
+/* ---------- Botón principal ---------- */
+.btn-marca {
+  background-color: var(--dorado);
+  border-color: var(--dorado);
+  color: var(--marron);
+  font-weight: 600;
+  border-radius: 50rem;
+  transition: transform .15s ease, box-shadow .15s ease;
+}
+.btn-marca:hover {
+  background-color: var(--dorado-oscuro);
+  border-color: var(--dorado-oscuro);
+  color: var(--marron);
+  transform: translateY(-1px);
+  box-shadow: 0 .35rem .8rem rgba(251, 192, 45, .45);
+}
+
+/* ---------- Inputs redondeados ---------- */
+.form-control,
+.form-select,
+.input-group-text {
+  border-radius: .75rem;
+  border-color: #e6dcc5;
+  padding-top: .6rem;
+  padding-bottom: .6rem;
+}
+.input-group > .form-control { border-top-left-radius: 0; border-bottom-left-radius: 0; }
+.input-group > .input-group-text { border-top-right-radius: 0; border-bottom-right-radius: 0; background-color: #fffdf6; }
+.form-control:focus,
+.form-select:focus {
+  border-color: var(--dorado);
+  box-shadow: 0 0 0 .2rem rgba(251, 192, 45, .25);
+}
+
+/* ---------- Selector Retira / Delivery ---------- */
+.btn-group > .btn-outline-dark { border-color: #d9cdb0; color: var(--marron); padding: .6rem 1rem; }
+.btn-group > .btn:first-of-type { border-radius: .75rem 0 0 .75rem; }
+.btn-group > .btn:last-of-type  { border-radius: 0 .75rem .75rem 0; }
+.btn-check:checked + .btn-outline-dark {
+  background-color: var(--marron);
+  border-color: var(--marron);
+  color: var(--dorado);
+}
+
+/* ---------- Login ---------- */
+.login-fondo {
+  background-image:
+    linear-gradient(rgba(61, 39, 35, 0.65), rgba(61, 39, 35, 0.65)),
+    url("../img/fondo-login.png");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+.login-card { max-width: 400px; width: 100%; }
+.logo-circulo {
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  background: var(--marron);
+  color: var(--dorado);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 2rem;
+  box-shadow: 0 .5rem 1rem rgba(61, 39, 35, .3);
+}
+
+/* ---------- Navbar ---------- */
+.barra-superior {
+  background: linear-gradient(90deg, var(--marron), var(--marron-claro));
+}
+
+#seccion-app {
+  min-height: 100vh;
+  background-image: url("../img/fondo-panel.png");
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+}
+
+/* ---------- Métricas ---------- */
+.icono-metrica {
+  width: 56px;
+  height: 56px;
+  border-radius: 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.6rem;
+}
+.metrica { transition: transform .2s ease; }
+.metrica:hover { transform: translateY(-3px); }
+
+/* ---------- Formulario ---------- */
+.encabezado-form {
+  background: var(--marron);
+  color: var(--dorado);
+}
+.total-preview { background: var(--crema); border-radius: 1rem; padding: .5rem 1rem; }
+
+/* ---------- Cards de pedidos ---------- */
+.pedido-card {
+  border: 0;
+  border-radius: 1.25rem;
+  border-top: 6px solid var(--dorado);
+  transition: transform .2s ease, box-shadow .2s ease;
+}
+.pedido-card:hover { transform: translateY(-3px); box-shadow: 0 .75rem 1.5rem rgba(61, 39, 35, .15) !important; }
+.pedido-card.entregado { border-top-color: var(--oliva); }
+.pedido-card .card-footer { border-top: 0; border-radius: 0 0 1.25rem 1.25rem; }
+
+/* =====================================================================
+   ESTILOS NUEVOS: Resumen Histórico y Ajustes Responsive (Mobile/Desktop)
+   ===================================================================== */
+
+/* Tarjeta contenedora del resumen histórico */
+.resumen-historico-card {
+  background-color: #fffdf6 !important;
+  border-top: 6px solid var(--dorado) !important;
+  border: 1px solid #e6dcc5;
+}
+
+/* Sub-tarjetas de cada día en el historial (coherentes con el diseño de pedidos) */
+.card-dia-historico {
+  background-color: var(--crema) !important;
+  border: 1px solid #e6dcc5 !important;
+  border-radius: 1rem !important;
+  transition: transform .2s ease, box-shadow .2s ease;
+}
+.card-dia-historico:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 .35rem .8rem rgba(61, 39, 35, .1) !important;
+}
+
+/* Ajustes específicos para pantallas chicas (Mobile) */
+@media (max-width: 768px) {
+  /* Asegura que los formularios y grupos de botones no rompan el ancho */
+  .btn-group {
+    flex-wrap: wrap;
+    width: 100%;
+  }
+  .btn-group > .btn {
+    flex: 1 1 auto;
+    border-radius: .75rem !important;
+    margin-bottom: 0.25rem;
+  }
+  
+  /* Ajuste de paddings en contenedores principales para evitar cortes */
+  main.container {
+    padding-left: 1rem;
+    padding-right: 1rem;
+  }
+}

@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>La Previa | Gestión de pedidos</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link rel="shortcut icon" href="/public/img/logo-p.png" type="image/x-icon">
+  <link href="../public/css/styles.css" rel="stylesheet">
+</head>
+
+<body>
+
+  <!-- =========================================================
+       LOGIN
+       ========================================================= -->
+  <section id="seccion-login" class="login-fondo min-vh-100 d-flex align-items-center justify-content-center p-3">
+    <div class="card login-card border-0 shadow-lg rounded-4">
+      <div class="card-body p-4 p-md-5">
+        <div class="text-center mb-4">
+          <div class="logo-circulo mx-auto mb-3">
+            <img src="../public/img/logo.png" alt="Logo de La Previa" class="img-fluid">
+          </div>
+          <h1 class="h3 fw-bold mb-0">La previa</h1>
+          <p class="text-muted small mb-0">Gestión de pedidos</p>
+        </div>
+
+        <form id="form-login">
+          <div class="mb-3">
+            <label for="login-usuario" class="form-label small fw-medium">Usuario</label>
+            <div class="input-group">
+              <span class="input-group-text"><i class="bi bi-person"></i></span>
+              <input type="text" id="login-usuario" class="form-control" placeholder="admin" required>
+            </div>
+          </div>
+
+          <div class="mb-3">
+            <label for="login-clave" class="form-label small fw-medium">Contraseña</label>
+            <div class="input-group">
+              <span class="input-group-text"><i class="bi bi-lock"></i></span>
+              <input type="password" id="login-clave" class="form-control" placeholder="1234" required>
+            </div>
+          </div>
+
+          <div id="login-error" class="alert alert-danger py-2 small rounded-3 d-none" role="alert">
+            <i class="bi bi-exclamation-triangle me-1"></i> Usuario o contraseña incorrectos.
+          </div>
+
+          <button type="submit" class="btn btn-marca w-100 py-2">
+            <i class="bi bi-box-arrow-in-right me-1"></i> Ingresar
+          </button>
+        </form>
+
+        <p class="text-center text-muted small mt-3 mb-0">Prueba: admin / 1234</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       PANEL PRINCIPAL
+       ========================================================= -->
+  <section id="seccion-app" class="d-none">
+
+    <nav class="navbar navbar-dark barra-superior shadow">
+      <div class="container">
+        <span class="navbar-brand fw-bold text-marca d-flex align-items-center">
+          <img src="../public/img/logo-p.png" alt="Logo de La Previa" class="img-fluid me-2" style="height: 40px;">
+          La previa
+        </span>
+        <div class="d-flex align-items-center gap-3">
+          <span class="text-white small d-none d-sm-inline">
+            <i class="bi bi-person-circle me-1"></i>
+            <span id="usuario-activo"></span>
+          </span>
+          <button id="btn-cerrar-dia" class="btn btn-outline-warning btn-sm rounded-pill px-3 ms-2"
+            title="Vaciar historial anterior">
+            <i class="bi bi-shield-lock me-1"></i> Cerrar día / Limpiar
+          </button>
+          <button id="btn-logout" class="btn btn-outline-light btn-sm rounded-pill px-3">
+            <i class="bi bi-box-arrow-right me-1"></i> Cerrar sesión
+          </button>
+        </div>
+      </div>
+    </nav>
+
+    <main class="container py-4">
+
+      <!-- Métricas -->
+      <div class="row g-3 mb-4">
+        <div class="col-12 col-md-4">
+          <div class="card metrica border-0 shadow-sm rounded-4 h-100">
+            <div class="card-body d-flex align-items-center">
+              <div class="icono-metrica bg-warning-subtle text-warning-emphasis me-3">
+                <i class="bi bi-hourglass-split"></i>
+              </div>
+              <div>
+                <div class="text-muted small">Pedidos pendientes</div>
+                <div id="metrica-pendientes" class="fs-3 fw-bold lh-1">0</div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-md-4">
+          <div class="card metrica border-0 shadow-sm rounded-4 h-100">
+            <div class="card-body d-flex align-items-center">
+              <div class="icono-metrica bg-oliva-suave text-oliva me-3">
+                <i class="bi bi-check-circle"></i>
+              </div>
+              <div>
+                <div class="text-muted small">Pedidos entregados</div>
+                <div id="metrica-entregados" class="fs-3 fw-bold lh-1">0</div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-md-4">
+          <div class="card metrica border-0 shadow-sm rounded-4 h-100">
+            <div class="card-body d-flex align-items-center">
+              <div class="icono-metrica bg-marron text-marca me-3">
+                <i class="bi bi-cash-coin"></i>
+              </div>
+              <div>
+                <div class="text-muted small">Recaudación acumulada</div>
+                <div id="metrica-recaudacion" class="fs-3 fw-bold lh-1">$0</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Formulario de carga / edición de pedidos -->
+      <div class="card border-0 shadow-sm rounded-4 mb-4">
+        <div class="card-header encabezado-form border-0 rounded-top-4 py-3 px-4 fw-semibold">
+          <i id="icono-form" class="bi bi-plus-circle me-1"></i>
+          <span id="titulo-form">Nuevo pedido</span>
+        </div>
+        <div class="card-body p-4">
+          <form id="form-pedido" class="row g-3" novalidate>
+
+            <div class="col-12 col-md-4">
+              <label for="cliente" class="form-label small fw-medium">Cliente</label>
+              <input type="text" id="cliente" class="form-control" placeholder="Nombre" maxlength="40">
+            </div>
+            <div class="col-12 col-md-5">
+              <label for="detalle" class="form-label small fw-medium">Detalle del pedido</label>
+              <input type="text" id="detalle" class="form-control" placeholder="Ej: 1 muzzarella + 2 fugazzeta"
+                maxlength="120">
+            </div>
+            <div class="col-6 col-md-3">
+              <label for="monto" class="form-label small fw-medium">Monto ($)</label>
+              <input type="number" id="monto" class="form-control" min="1" max="1000000" step="1" placeholder="0">
+            </div>
+
+            <!-- Tipo de entrega: Retira / Delivery -->
+            <div class="col-12 col-md-6">
+              <label class="form-label small fw-medium d-block">Tipo de entrega</label>
+              <div class="btn-group w-100" role="group" aria-label="Tipo de entrega">
+                <input type="radio" class="btn-check" name="tipo" id="tipo-retira" value="Retira" checked>
+                <label class="btn btn-outline-dark" for="tipo-retira">
+                  <i class="bi bi-bag-check me-1"></i> Retira en el local
+                </label>
+
+                <input type="radio" class="btn-check" name="tipo" id="tipo-delivery" value="Delivery">
+                <label class="btn btn-outline-dark" for="tipo-delivery">
+                  <i class="bi bi-bicycle me-1"></i> Delivery
+                </label>
+              </div>
+            </div>
+
+            <div class="col-6 col-md-3">
+              <label for="estado" class="form-label small fw-medium">Estado</label>
+              <select id="estado" class="form-select">
+                <option value="Pendiente">Pendiente</option>
+                <option value="Entregado">Entregado</option>
+              </select>
+            </div>
+
+            <!-- Campos que solo aparecen si elige Delivery -->
+            <div id="campos-delivery" class="col-12 d-none">
+              <div class="row g-3">
+                <div class="col-12 col-md-8">
+                  <label for="direccion" class="form-label small fw-medium">Dirección de entrega</label>
+                  <input type="text" id="direccion" class="form-control" placeholder="Calle y número" maxlength="80">
+                </div>
+                <div class="col-12 col-md-4">
+                  <label for="envio" class="form-label small fw-medium">Costo de envío ($)</label>
+                  <input type="number" id="envio" class="form-control" min="0" max="1000000" step="1" placeholder="0">
+                </div>
+              </div>
+            </div>
+
+            <!-- Mensaje de error de validación (oculto hasta que haga falta) -->
+            <div class="col-12">
+              <div id="form-error" class="alert alert-danger py-2 small rounded-3 mb-0 d-none" role="alert">
+                <i class="bi bi-exclamation-triangle me-1"></i>
+                <span id="form-error-texto"></span>
+              </div>
+            </div>
+
+            <div class="col-12 d-flex flex-wrap justify-content-between align-items-center gap-3 pt-2">
+              <div class="total-preview">
+                <span class="text-muted small">Total del pedido</span>
+                <span id="total-preview" class="fs-4 fw-bold ms-2">$0</span>
+              </div>
+              <div class="d-flex gap-2">
+                <!-- Solo visible mientras se edita un pedido -->
+                <button type="button" id="btn-cancelar" class="btn btn-outline-secondary rounded-pill px-4 d-none">
+                  <i class="bi bi-x-lg me-1"></i> Cancelar
+                </button>
+                <button type="submit" class="btn btn-marca px-4">
+                  <i id="icono-guardar" class="bi bi-plus-lg me-1"></i>
+                  <span id="texto-guardar">Agregar pedido</span>
+                </button>
+              </div>
+            </div>
+          </form>
+        </div>
+      </div>
+
+      <!-- Tablero + filtro por estado -->
+      <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-3">
+        <h2 class="h5 fw-semibold mb-0"><i class="bi bi-list-task me-1"></i> Tablero de pedidos</h2>
+
+        <div class="btn-group" role="group" aria-label="Filtrar pedidos por estado">
+          <input type="radio" class="btn-check" name="filtro" id="filtro-todos" value="Todos" checked>
+          <label class="btn btn-outline-dark" for="filtro-todos">Todos</label>
+
+          <input type="radio" class="btn-check" name="filtro" id="filtro-pendiente" value="Pendiente">
+          <label class="btn btn-outline-dark" for="filtro-pendiente">Pendientes</label>
+
+          <input type="radio" class="btn-check" name="filtro" id="filtro-entregado" value="Entregado">
+          <label class="btn btn-outline-dark" for="filtro-entregado">Entregados</label>
+
+          <!-- NUEVO FILTRO PARA HISTORIAL -->
+          <input type="radio" class="btn-check" name="filtro" id="filtro-historial" value="Historial">
+          <label class="btn btn-outline-dark" for="filtro-historial"><i class="bi bi-clock-history me-1"></i>
+            Historial</label>
+        </div>
+      </div>
+
+      <div id="tablero" class="row row-cols-1 row-cols-md-3 g-3"></div>
+
+    </main>
+  </section>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="../app.js"></script>
+</body>
+
+</html>
