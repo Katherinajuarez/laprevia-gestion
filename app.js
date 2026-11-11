@@ -3,7 +3,7 @@
 // ---------------------------------------------------------------------
 const USUARIO_VALIDO = "admin";
 const CLAVE_VALIDA = "1234";
-const MONTO_MAXIMO = 1000000;
+const MONTO_MAXIMO = 100000;
 
 // Función de jornada nocturna (Corregida con hora local para evitar desfasajes)
 const obtenerFechaJornada = () => {
